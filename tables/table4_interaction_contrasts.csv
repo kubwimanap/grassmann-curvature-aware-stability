@@ -1,0 +1,7 @@
+# Table 4. Pairwise interaction contrasts at η = 0.2: estimate (95% bootstrap confidence interval).
+Pair,Response,Spiked covariance,Digits,Interaction
+Noise × Newton–Schulz,Drift,"+1.27 (1.25, 1.29) × 10⁻⁵","+1.32 (1.27, 1.37) × 10⁻⁵",Super-additive
+Rounding × noise,Drift,"−2.70 (−5.20, −0.23) × 10⁻⁵","−2.90 (−5.40, −0.53) × 10⁻⁵",Sub-additive
+Rounding × Newton–Schulz,Drift,"+0.93 (−0.61, 2.50) × 10⁻⁵","+1.30 (−0.64, 3.40) × 10⁻⁵",Additive ^a
+Rounding × noise,Subspace error,"−4.23 (−4.35, −4.12) × 10⁻³","−2.68 (−2.80, −2.55) × 10⁻²",Sub-additive ^b
+Rounding × Newton–Schulz,Subspace error,"−0.68 (−6.20, 4.80) × 10⁻⁵","+3.10 (−0.89, 7.20) × 10⁻⁴",Additive ^a

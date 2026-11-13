@@ -1,0 +1,9 @@
+# Table 3. Numerical checks of the lemmas and theorems on random instances.
+Result,Test,Outcome
+Lemma 1,"500 random Y, n ∈ [10, 60], k ≤ 7",identity holds to relative residual 5.8 × 10⁻¹⁰ (floating-point level)
+Lemma 2,"500 random (X, H̃, η)",relative residual 2.2 × 10⁻¹⁵
+Lemma 3,ranks 1–6,κ = 1.00 at rank one; κ ≥ 1/√r in all cases
+Lemma 4(a),4 × 10⁵ samples in fp16 and bf16,0 violations of RN stagnation
+Lemma 4(b),4 × 10⁵ SR samples (fp16),mean error 7 × 10⁻⁴ of one unit in the last place
+Theorem 1,"3000 random states, fp32/fp16/bf16",0 violations; median actual/bound = 1.6 × 10⁻³
+Theorem 3,"200 states, 400 minibatch draws each, fp16 RN",0 violations; smallest slack 4.9 × 10⁻³

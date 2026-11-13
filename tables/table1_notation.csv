@@ -1,0 +1,14 @@
+# Table 1. Notation.
+Symbol,Meaning
+X_t ∈ ℝ^{n×k},stored iterate (representative of a subspace)
+"E_t = X_tᵀX_t − I, D_t = ‖E_t‖_F",orthonormality defect and drift
+"H = ∇f̄(X_t), H̃ = H + ξ_t",exact and noisy ambient gradient
+"P_X = I − XXᵀ, g_t = P_X H, G_t = P_X H̃","projector, gradient proxy, search direction"
+"Y_t = X_t − ηG_t, E_Y = Y_tᵀY_t − I",uncorrected step and its defect
+"N_q, polar","Newton–Schulz map with q steps, exact polar map"
+"Δ_t, ε",storage rounding error and its bound
+"u, RN, SR","unit roundoff, round-to-nearest, stochastic rounding"
+"σ₀², σ₁²",affine noise-variance constants
+"Γ, Γ_H",almost-sure bound on ‖H̃‖_F; bound on ‖∇f̄(X_t)‖_F
+"κ(V), κ̄",directional factor; a bound on κ(G_t)
+φ(d) = ¾d² + ¼d³,drift map of one Newton–Schulz step

@@ -1,0 +1,6 @@
+# Table 5. Largest stable step size on the spiked problem: predicted by Theorem 2 with A4 and observed on the grid.
+Configuration,Γ = max ‖H̃‖_F,Predicted edge (Theorem 2),Observed edge,Ratio
+G,1.52,0.164,1.75,10.7
+S + G,2.25,0.111,1.25,11.3
+N + G,1.52,0.164,1.75,10.7
+N + S + G,2.25,0.111,1.25,11.3

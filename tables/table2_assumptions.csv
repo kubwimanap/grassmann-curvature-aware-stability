@@ -1,0 +1,8 @@
+# Table 2. Assumptions used in Section 4.
+Label,Statement,Used in
+A1,f̄(X) = F(XXᵀ) and ∇f̄ is L-Lipschitz (Frobenius norm) on 𝔅 = {X : ‖X‖₂ ≤ 2},Theorem 3
+A2,‖∇f̄(X_t)‖_F ≤ Γ_H,Theorem 3
+A3,E[ξ_t ∣ 𝓕_t] = 0 and E[‖ξ_t‖_F² ∣ 𝓕_t] ≤ σ₀² + σ₁²‖g_t‖_F²,"Theorem 3, Prop. 2"
+A4,"‖H̃_t‖_F ≤ Γ almost surely, and ηΓ ≤ ¼",Theorems 2–3
+A5,‖Δ_t‖_F ≤ ε ≤ 0.1,Theorems 1–3
+A6,κ(G_t) ≤ κ̄ almost surely,Theorems 2–3

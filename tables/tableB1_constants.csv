@@ -1,0 +1,12 @@
+"# Table B1. Origin of the numerical constants in Theorems 2–3 (all under D ≤ ½, ηΓ ≤ ¼, κ̄ ≤ 1)."
+Constant,Origin
+1.225,‖X‖₂ ≤ (1 + D)^{1/2} ≤ √1.5 = 1.2247
+2.45,"2 × 1.225, the factor 2η‖X‖₂‖H̃‖₂ ≤ 2.45ηΓ in Theorem 1"
+1.475,‖Y‖₂ ≤ ‖X‖₂ + η‖G‖₂ ≤ 1.225 + 0.25
+1.6125,‖E_Y‖_F ≤ D(1 + 2.45ηΓ) + η²κ̄‖G‖_F² ≤ D(1 + 0.6125) + η²κ̄‖G‖_F² (Lemma 2)
+0.75,"‖W‖_F ≤ ½‖Y‖₂‖E_Y‖_F + ε ≤ 0.7375‖E_Y‖_F + ε, rounded up"
+1.215,"0.75 × 1.6125 = 1.209, rounded up: coefficient of D in E⟨H, W⟩"
+"4.43, 1.69",(x + y + z)² ≤ 3(x² + y² + z²): 3(0.75 × 1.6125)² = 4.39 and 3(0.75)² = 1.69
+2.22,"4.43 × ½, from D² ≤ ½D"
+0.106 ≤ 0.11,"1.69 × 1/16, from η²‖G‖_F² ≤ 1/16"
+1.5 Γ_H² η,"the bound tr(MᵀEM) ≤ D‖M‖_F² with ‖M‖_F ≤ ‖X‖₂Γ_H, ‖X‖₂² ≤ 1.5"
