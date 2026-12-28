@@ -1,7 +1,6 @@
 """Draws every figure of the paper from the CSV files in results/ and saves them in figures/.
-Run after curvature_stability_experiments.py:   python figures.py
-Figures 1-3 are in the paper, S1 and S2 in the Supporting Information. figure_real_data.png is
-drawn only when results/ holds the output of real_data_trajectory_test.py for real data sets."""
+Run after curvature_stability_experiments.py and real_data_trajectory_test.py:   python figures.py
+Figures 1-4 are in the paper, S1 and S2 in the Supporting Information."""
 import csv, math, os
 import numpy as np, matplotlib
 matplotlib.use("Agg")
@@ -30,6 +29,22 @@ def figure_1():
     ax[0].set_ylabel("Distance from ideal trajectory"); fig.legend(*ax[0].get_legend_handles_labels(), loc="outside lower center", ncols=4); letters(ax, -.1); save(fig, "figure_1.png")
 
 def figure_2():
+    """Real data. (a) CIFAR-10: deviation and both bounds. (b) Deviation divided by the ball radius against the eigengap."""
+    if not os.path.exists(os.path.join(RES, "real_data_runs.csv")): return print("figure_2.png skipped: run real_data_trajectory_test.py first")
+    C = [r for r in rows("real_data_curves.csv") if r["dataset"] == "CIFAR-10"]; c = lambda k: [float(r[k]) for r in C]; fig, (a, b) = plt.subplots(1, 2, figsize=(6.9, 3), layout="constrained")
+    for k, s, col, lab in (("bound_worst_case", "--", RED, "Worst-case bound"), ("bound_mean_square", "-.", BLUE, "Mean-square bound"), ("rms_deviation", "-", "#222222", "Deviation (root mean square)")): a.semilogy(c("step"), c(k), s, color=col, label=lab)
+    a.set_ylim(5e-5, .2); a.set_xlabel("Iteration"); a.set_ylabel("Distance from ideal trajectory"); a.set_title("CIFAR-10, Gr(1024,10)"); a.legend(loc="upper left")
+    gap = {r["item"]: float(r["gap"]) for r in rows("real_data_constants.csv")}; R = rows("real_data_runs.csv")
+    for t, col, fill, lab in (("rule", BLUE, True, "Format chosen by the rule"), ("binary16", RED, False, "binary16")):
+        for d, m in (("Digits", "s"), ("CIFAR-10", "D"), ("Hopkins 155", "o")):
+            q = [r for r in R if r["dataset"] == d and r["test"] == t]; it = list(dict.fromkeys(r["item"] for r in q))
+            b.plot([gap[i] for i in it], [np.mean([float(r["max_deviation"])/float(r["radius"]) for r in q if r["item"] == i]) for i in it], m, color=col, mfc=col if fill else "none", ms=5 if fill else 7, ls="none")
+    h = [plt.Line2D([], [], marker="o", ls="none", color=BLUE, ms=5, label="Format chosen by the rule"), plt.Line2D([], [], marker="o", ls="none", color=RED, mfc="none", ms=6, label="binary16")]
+    b.legend(handles=h, loc="lower right"); b.set_xscale("log"); b.set_yscale("log"); b.set_xlim(3e-5, .6); b.set_ylim(2e-4, 2); b.set_title("Three real data sets")
+    b.set_xlabel(r"Relative eigengap $\Delta/L$"); b.set_ylabel("Largest deviation / ball radius $r_0$")
+    b.text(4e-4, .62, "Hopkins 155", color=GREY, ha="center"); b.text(8.7e-3, .32, "CIFAR-10", color=GREY, ha="center"); b.text(.227, .06, "Digits", color=GREY, ha="center"); letters((a, b), -.17); save(fig, "figure_2.png")
+
+def figure_3():
     """(a) Deviation and both bounds against the step size. (b) Allowed unit roundoff against the eigengap."""
     T = [r for r in rows("mean_square.csv") if r["problem"] == "synthetic" and r["noise"] == "random direction"]; c = lambda k: [float(r[k]) for r in T]
     fig, (a, b) = plt.subplots(1, 2, figsize=(6.9, 2.9), layout="constrained"); x = c("etaL")
@@ -38,9 +53,9 @@ def figure_2():
     d = np.logspace(-4, math.log10(.9), 200); dm = np.array([1e-4, 1e-3, 1e-2, .03, .1, .2574, .6]); f = 1/(4*math.sqrt(30)); r = np.linspace(1e-6, .78, 400000)
     b.plot(d, 2*d**1.5/(3*np.sqrt(3*(2+d)))*f, color=BLUE, label="Closed form"); b.plot(dm, [(r*(D*np.cos(r)**2 - np.sin(r)**2 - r**2)).max()*f for D in dm], "o", color="#222222", mfc="white", label="Best radius, numerically")
     for nm, u, xx in (("bfloat16", 2**-8, 1.2e-4), ("binary16", 2**-11, 1.2e-4), ("float32", 2**-24, .08)): b.axhline(u, color="#6B6B6B", lw=.8, ls=":"); b.text(xx, u*1.35, nm, color=GREY, va="bottom")
-    b.set_xscale("log"); b.set_yscale("log"); b.set_ylim(1e-10, .6); b.set_xlim(8e-5, 1.2); b.set_yticks([1e-9, 1e-7, 1e-5, 1e-3, 1e-1]); b.set_xlabel(r"Relative eigengap $\Delta/L$"); b.set_ylabel("Largest unit roundoff allowed"); b.legend(loc="lower right"); letters((a, b), -.17); save(fig, "figure_2.png")
+    b.set_xscale("log"); b.set_yscale("log"); b.set_ylim(1e-10, .6); b.set_xlim(8e-5, 1.2); b.set_yticks([1e-9, 1e-7, 1e-5, 1e-3, 1e-1]); b.set_xlabel(r"Relative eigengap $\Delta/L$"); b.set_ylabel("Largest unit roundoff allowed"); b.legend(loc="lower right"); letters((a, b), -.17); save(fig, "figure_3.png")
 
-def figure_3():
+def figure_4():
     """(a) Separate and combined errors at two step sizes. (b) Rounding mode, with and without noise."""
     R = rows("interactions.csv"); g = lambda tag, t, k: next(float(r[k]) for r in R if r["tag"] == tag and r["problem"] == "synthetic" and float(r["etaL"]) == t)
     lab = ["N", "S", "G", "N+S", "N+G", "S+G", "N+S+G"]; y = np.arange(7)[::-1]; vis = [l for l in lab if l != "G"]; fig, (a, b) = plt.subplots(1, 2, figsize=(6.9, 3.1), layout="constrained")
@@ -56,7 +71,7 @@ def figure_3():
         b.errorbar(ts, [g(tag, t, "final_mean") for t in ts], yerr=[g(tag, t, "final_sd") for t in ts], fmt=m+ls, color=c, mfc="white" if ls == "--" else c, ms=4.5, lw=1.2, label=tag.capitalize())
     step_axis(b, ts); value_axis(b, [.001, .003, .01, .03]); b.set_ylim(6e-4, .05); b.set_ylabel("Final distance to $P^*$")
     for q in (a, b): q.legend(loc="lower left", bbox_to_anchor=(0, 1.02), ncols=2, fontsize=7, borderaxespad=0, columnspacing=1)
-    letters((a, b), -.2); save(fig, "figure_3.png")
+    letters((a, b), -.2); save(fig, "figure_4.png")
 
 def figure_S1():
     """Curvature identity: numerical values (symbols) and formulas (lines)."""
@@ -76,17 +91,6 @@ def figure_S2():
     for d, c, m in zip(ds, ("#009E73", "#0072B2", "#D55E00"), "osD"): e = D[D[:, 0] == d]; b.loglog(e[:, 1], e[:, 2], m+"-", c=c, ms=4, label=f"distance {d}"); b.loglog(e[:, 1], e[:, 3], "--", c=c, lw=1)
     b.plot([], [], "--", c=GREY, label="bound"); b.set_xlabel("Orthonormality drift, D"); b.set_ylabel("One-step subspace error"); b.legend(loc="upper left"); b.set_ylim(5e-7, 2); letters((a, b), -.17); save(fig, "figure_S2.png")
 
-def figure_real_data():
-    """Largest deviation and worst-case bound on real data sets at three perturbation levels."""
-    if not os.path.exists(os.path.join(RES, "real_data_summary.csv")): return print("figure_real_data.png skipped: no results/real_data_summary.csv")
-    T = rows("real_data_summary.csv"); names = list(dict.fromkeys(r["dataset"] for r in T))
-    if len(names) < 2: return print("figure_real_data.png skipped: only", names)
-    fig, a = plt.subplots(figsize=(6.9, .5*len(names)+1.4), layout="constrained")
-    for off, lev, c in ((.25, "Low", "#009E73"), (0, "Medium", BLUE), (-.25, "High", RED)):
-        g = {r["dataset"]: r for r in T if r["level"] == lev}; y = [len(names)-1-i+off for i in range(len(names))]
-        a.errorbar([float(g[n]["deviation_mean"]) for n in names], y, xerr=[float(g[n]["deviation_sd"]) for n in names], fmt="o", ms=4.5, color=c, label=lev+": deviation"); a.plot([float(g[n]["bound_mean"]) for n in names], y, "|", ms=10, mew=1.6, color=c, label=lev+": bound")
-    a.set_yticks(range(len(names))[::-1], names); a.set_xscale("log"); a.set_xlabel("Largest deviation from ideal trajectory"); fig.legend(loc="outside lower center", ncols=3); save(fig, "figure_real_data.png")
-
 if __name__ == "__main__":
     os.makedirs(FIG, exist_ok=True)
-    for f in (figure_1, figure_2, figure_3, figure_S1, figure_S2, figure_real_data): f()
+    for f in (figure_1, figure_2, figure_3, figure_4, figure_S1, figure_S2): f()
