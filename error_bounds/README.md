@@ -2,7 +2,7 @@
 
 Code, data and figures for the manuscript
 
-> P. Kubwimana, B. P. Reddy and J. M. Mkenyeleye, *Worst-Case and Mean-Square Error Bounds for Riemannian Gradient Descent on the Grassmann Manifold under Rounding, Noise and Loss of Orthonormality* (manuscript in preparation, 2026).
+> P. Kubwimana, B. P. Reddy and J. M. Mkenyeleye, *Grassmann Gradient Descent under Rounding, Noise and Orthonormality Drift: Error Bounds and an Eigengap Law* (manuscript in preparation, 2026).
 
 This folder is independent of the files in the root of the repository, which belong to an earlier version of the study.
 
