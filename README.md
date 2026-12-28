@@ -1,5 +1,7 @@
 # Curvature-Aware Stability of Riemannian SGD on the Grassmann Manifold
 
+> **December 2026:** the code, data and figures for the manuscript *Worst-Case and Mean-Square Error Bounds for Riemannian Gradient Descent on the Grassmann Manifold under Rounding, Noise and Loss of Orthonormality* are in [`error_bounds/`](error_bounds/). The files described below belong to the earlier version of the study.
+
 Code, data, figures and tables for the manuscript
 
 > P. Kubwimana, B. P. Reddy and J. M. Mkenyeleye, *Curvature-Aware Stability of Riemannian SGD on the Grassmann Manifold under Interacting Numerical, Stochastic and Geometric Perturbations* (manuscript in preparation, 2026).
